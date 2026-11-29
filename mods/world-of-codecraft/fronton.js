@@ -15,6 +15,7 @@ import { P, DECO, TEXTE, bar, pic, txt, button, mark, banner } from "./ui.js";
 import { DEMO_SPACES } from "./demo.js";
 import { KEY as PRS, SEEN, PANEL, POLL_MS, NEEDS_YOU, refresh, unseen } from "./prs.js";
 import { W as REG_W, H as REG_H } from "./registre.js";
+import { W as CIE_W, H as CIE_H } from "./compagnie.js";
 import { t, detectLang } from "./i18n.js";
 
 // Immersive mode lives in the one layout: the big village (place-immersion) and the command panel
@@ -56,7 +57,8 @@ function toggleRegistre(list, at) {
   const st = shared(PANEL);
   if (st?.list === list && st.overlay) { closeOverlay(st.overlay); return; }
   if (st?.list === list && Date.now() - (st.closedAt ?? 0) < 500) return;
-  openOverlay({ mod: "world-of-codecraft", props: { role: "registre", list }, kind: "popup", frame: "none", width: REG_W, height: REG_H, ...(at ? { at } : {}) });
+  const [role, width, height] = list === "heroes" ? ["compagnie", CIE_W, CIE_H] : ["registre", REG_W, REG_H];
+  openOverlay({ mod: "world-of-codecraft", props: { role, list }, kind: "popup", frame: "none", width, height, ...(at ? { at } : {}) });
 }
 
 export default class Fronton {
@@ -83,7 +85,7 @@ export default class Fronton {
         const c = await nextCommand();
         if (c === "mode") { setShared("wocc.fold", false); setMode(!immersive()); }
         else if (c === "village") toggleVillage();
-        else if (c === "envoys" || c === "petitioners") toggleRegistre(c, this.under(c));
+        else if (c === "envoys" || c === "petitioners" || c === "heroes") toggleRegistre(c, this.under(c));
         else continue;
         cx.notify();
       }
@@ -218,7 +220,7 @@ export default class Fronton {
             .child(txt(t("villageOf", VILLAGE), 13, P.muted, 700).line_height(1.1))))
         .when(Boolean(gold), (el) => el.child(gold))
         .when(Boolean(wood), (el) => el.child(wood))
-        .child(this.plaque("res-heros", pic("ic-heros", 26, 22), `${busy} / ${all.length}`, t("heroesAtWork"), t("heroesTip", busy, all.length)))
+        .child(this.courrier("heroes", pic("ic-heros", 26, 22), `${busy} / ${all.length}`, t("heroesAtWork"), t("heroesTip", busy, all.length), false, 0))
         .when(Boolean(prs?.envoys), (el) => el.child(this.envoys(prs, unseen(prs, "envoys").size)).child(this.petitioners(prs, unseen(prs, "petitioners").size)))
         .when(resets.length > 0, (el) => el.child(this.plaque("res-foire", pic("ic-sablier", 22, 28), fair || "—", t("untilFair"), t("fairTip"))))
         .child(div().flex_1().min_w(0).flex().justify_center().when(Boolean(scroll), (el) => el.child(scroll)))
