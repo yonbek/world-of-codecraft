@@ -4,6 +4,7 @@
 //   place    the bottom strip: the village square, heroes, fountains, chronicle
 //   pane     a pane's header: a stitched leather band with the hero working in it
 //   commande the command panel as its own block (immersive layout: under the board, beside the terminal)
+//   compagnie the heroes (every agent), a popup from the header's heroes plaque
 //   registre the envoys (your PRs) and petitioners (PRs for your review), a popup from the header
 //   rail     one side of the carved frame around the terminals (props.side: top, bottom, left, right)
 
@@ -15,6 +16,7 @@ import Place from "./place.js";
 import PaneHead from "./pane.js";
 import { Commande } from "./commande.js";
 import Registre from "./registre.js";
+import Compagnie from "./compagnie.js";
 import { rail } from "./ui.js";
 
 class Rail {
@@ -22,7 +24,7 @@ class Rail {
   render() { return rail(this.side); }
 }
 
-const ROLES = { fronton: Fronton, tableau: Tableau, place: Place, pane: PaneHead, rail: Rail, commande: Commande, registre: Registre };
+const ROLES = { fronton: Fronton, tableau: Tableau, place: Place, pane: PaneHead, rail: Rail, commande: Commande, registre: Registre, compagnie: Compagnie };
 
 export default class Valbrume extends View {
   init(p, cx) {
