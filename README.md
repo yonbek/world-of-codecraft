@@ -91,7 +91,7 @@ The mod makes no network calls.
 Code and art by Kevin Pardo, MIT licensed. The heroes, creatures and villagers were made
 with AI image generation, then cut, animated and graded by hand; the sources and the
 scripts that rebuild the art are in `tools/`. The fonts are Cinzel, Alegreya Sans,
-Jacquard 24 and Jersey 15, all under the SIL Open Font License.
+Jacquard 24, Jersey 15 and JetBrains Mono, all under the SIL Open Font License.
 
 World of Codecraft is an original work and a playful nod to the MMOs we grew up with.
 It is not affiliated with or endorsed by any game publisher.
